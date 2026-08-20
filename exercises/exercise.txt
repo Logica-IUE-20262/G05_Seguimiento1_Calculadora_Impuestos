@@ -1,0 +1,31 @@
+(MVP), producto minimo viable.
+
+inicio
+validar si la persona vive en medellin
+si no, no continuar
+solicitar nombre
+solicitar edad de la persona
+validar si es mayor de edad
+si no es mayor de edad, no continuar
+Solicitar la cantidad de dias vividos en medellin en el 2025
+solicitar estrato socioeconomico
+si es estrato 0
+no paga impuestos
+si es estrato 1 o 2
+paga $500 pesos por dia vivido en medellin
+si es estrato 3 o 4
+parte de la base de $1.500.000, y paga 50.000 por cada dia vivido en la ciudad
+si es estrato 5
+debera pagar $250.000 por cada dia vivido en la ciudad
+si es estrato 6
+debera pagar $350.000 por cada dia vivido en la ciudad
+El resultado de sus impuestos es de (se ingresa el total de la persona dependiendo su estrato socioeconomico y los dias vividos en medellin), solicitar la ocupacion de la persona para validar si tiene algun beneficio de descuento
+Si es empleado del gobierno, se reduce el 50% del valor de los impuestos
+Si es desempleado 10% sobre el valor de los impuestos
+si es empleado del sector privado, 5% del valor de los impuestos
+si esta en la rama academica, 7.5% sobre el valor de los impuestos
+
+Mostrar: el resultado de los impuestos para (nombre de la persona) es:
+valor total sin descuento : dias vividos * el valor del estrato socioeconomico que tenga
+porcentaje de descuento: segun su ocupacion se muestra el porcentaje
+valor luego del descuento: traemos el valor total sin descuento, lo multiplicamos por el porcentaje de descuento, el valor optenido se lo restamos al valor sin descuento, nos daria el valor con el descuento.
