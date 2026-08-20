@@ -1,0 +1,60 @@
+inicio
+
+validar si la persona vive en medellin
+si no, no continuar
+
+solicitar nombre
+solicitar edad de la persona
+validar si es mayor de edad
+si no es mayor de edad, no continuar
+
+Solicitar la cantidad de dias vividos en medellin en el 2025
+Solicitar moneda en la que gana sean dolares o pesos colombianos
+solicitar estrato socioeconomico
+
+si es estrato 0
+no paga impuestos
+si es estrato 1 o 2
+paga $500 pesos por dia vivido en medellin
+si es estrato 3 o 4
+parte de la base de $1.500.000, y paga 50.000 por cada dia vivido en la ciudad
+si es estrato 5
+debera pagar $250.000 por cada dia vivido en la ciudad
+si es estrato 6
+debera pagar $350.000 por cada dia vivido en la ciudad
+
+El resultado de sus impuestos es de (se ingresa el total de la persona dependiendo su estrato socioeconomico y los dias vividos en medellin), solicitar la ocupacion de la persona para validar si tiene algun beneficio de descuento
+
+Si es empleado del gobierno, se reduce el 50% del valor de los impuestos
+Si es desempleado 10% sobre el valor de los impuestos
+si es empleado del sector privado, 5% del valor de los impuestos
+si esta en la rama academica, 7.5% sobre el valor de los impuestos
+
+valor total sin descuento : dias vividos * el valor del estrato socioeconomico que tenga
+porcentaje de descuento: segun su ocupacion se muestra el porcentaje
+valor luego del descuento: traemos el valor total sin descuento, lo multiplicamos por el porcentaje de descuento, el valor optenido se lo restamos al valor sin descuento, nos daria el valor con el descuento (este es el valor base en pesos, sin importar en que moneda se pague)
+
+ahora, para saber que tanto se gana pagando en dolares, TRM (25 de febrero de 2026)=3.703,28
+
+calcular cuanto valdria el descuento adicional de "cuidado a la moneda colombiana": son 50 dolares por cada categoria de estrato que tenga la persona (1, 2, 3, 4, 5 o 6), y ese valor se convierte a pesos multiplicandolo por la TRM, esto nos da el ahorro_extra_en_pesos
+partimos desde la categoria 1 como estrato 1 y 2 ya que la categoria 0 no paga impuestos entonces no lo contamos como categoria
+Categoria 1 (estrato 1 y 2)=50
+categoria 2 (estrato 3 y 4)=100
+categoria 3 (estrato 5 )=150
+categoria 4 (estrato 6 )=200
+calcular cuanto cuesta la comision del banco en cada escenario: el 0.1% se cobra sobre el valor de la conversion, asi que si la persona paga en pesos no hay comision (no hay conversion), pero si paga en dolares si toca convertir, entonces se calcula la comision sobre el valor con descuento
+
+comparar el ahorro_extra_en_pesos contra la comision que tocaria pagar por la conversion
+
+si el ahorro_extra_en_pesos es mayor que la comision, entonces conviene pagar en dolares, y el ahorro neto es: ahorro_extra_en_pesos - comision
+si no, conviene pagar en pesos colombianos, porque la comision se come el beneficio del descuento extra
+
+Mostrar: el resultado de los impuestos para (nombre de la persona) es:
+valor total sin descuento: dias vividos * el valor del estrato socioeconomico que tenga
+porcentaje de descuento: segun su ocupacion se muestra el porcentaje
+valor luego del descuento: traemos el valor total sin descuento, lo multiplicamos por el porcentaje de descuento, el valor obtenido se lo restamos al valor sin descuento, nos daria el valor con el descuento
+descuento adicional por pagar en dolares: ahorro_extra_en_pesos
+comision del banco por la conversion: comision
+moneda mas conveniente para pagar: la que resulte con mayor ahorro neto
+
+fin

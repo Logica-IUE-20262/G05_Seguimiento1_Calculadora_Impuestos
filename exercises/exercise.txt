@@ -28,4 +28,4 @@ si esta en la rama academica, 7.5% sobre el valor de los impuestos
 Mostrar: el resultado de los impuestos para (nombre de la persona) es:
 valor total sin descuento : dias vividos * el valor del estrato socioeconomico que tenga
 porcentaje de descuento: segun su ocupacion se muestra el porcentaje
-valor luego del descuento: traemos el valor total sin descuento, lo multiplicamos por el porcentaje de descuento, el valor optenido se lo restamos al valor sin descuento, nos daria el valor con el descuento.
+valor luego del descuento: traemos el valor total sin descuento, lo multiplicamos por el porcentaje de descuento, el valor obtenido se lo restamos al valor sin descuento, nos daria el valor con el descuento.
