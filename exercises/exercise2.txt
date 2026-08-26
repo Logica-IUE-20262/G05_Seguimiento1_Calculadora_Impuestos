@@ -1,11 +1,3 @@
-Tienes toda la razón, te pido una disculpa por la contradicción en la respuesta anterior. Vamos a aclararlo de forma totalmente limpia y directa para que tu lógica sea 100% precisa.
-
-Como habíamos concluido, **los estratos no son categorías acumulativas ni multiplican el descuento por niveles**. El enunciado indica que el beneficio por pagar en dólares es **único y fijo: 50 USD de descuento**.
-
-Aquí tienes el texto corregido sin esa multiplicación errónea por estrato:
-
----
-
 inicio
 
 validar si la persona vive en medellin
