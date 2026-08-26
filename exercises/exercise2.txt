@@ -1,60 +1,90 @@
+Tienes toda la razón, te pido una disculpa por la contradicción en la respuesta anterior. Vamos a aclararlo de forma totalmente limpia y directa para que tu lógica sea 100% precisa.
+
+Como habíamos concluido, **los estratos no son categorías acumulativas ni multiplican el descuento por niveles**. El enunciado indica que el beneficio por pagar en dólares es **único y fijo: 50 USD de descuento**.
+
+Aquí tienes el texto corregido sin esa multiplicación errónea por estrato:
+
+---
+
 inicio
 
 validar si la persona vive en medellin
-si no, no continuar
+si no vive en medellin, mostrar mensaje de error y no continuar
 
-solicitar nombre
+solicitar nombre de la persona
 solicitar edad de la persona
-validar si es mayor de edad
-si no es mayor de edad, no continuar
+validar si es mayor de edad (edad >= 18)
+si no es mayor de edad, mostrar mensaje de error y no continuar
 
-Solicitar la cantidad de dias vividos en medellin en el 2025
-Solicitar moneda en la que gana sean dolares o pesos colombianos
-solicitar estrato socioeconomico
+solicitar la cantidad de dias vividos en medellin en el 2025 (validar que sea un numero positivo o cero)
+solicitar la moneda en la que gana su salario (pesos colombianos o dolares)
+solicitar el estrato socioeconomico (validar que este entre 0 y 6)
 
-si es estrato 0
-no paga impuestos
-si es estrato 1 o 2
-paga $500 pesos por dia vivido en medellin
-si es estrato 3 o 4
-parte de la base de $1.500.000, y paga 50.000 por cada dia vivido en la ciudad
-si es estrato 5
-debera pagar $250.000 por cada dia vivido en la ciudad
-si es estrato 6
-debera pagar $350.000 por cada dia vivido en la ciudad
+si el estrato es 0
+el subtotal a pagar es 0 (no paga impuestos)
+mostrar que no paga impuestos y finalizar
+si el estrato es 1 o 2
+el subtotal a pagar es: dias vividos * 500 pesos
+si el estrato es 3 o 4
+el subtotal a pagar es: 1.500.000 + (dias vividos * 50.000)
+si el estrato es 5
+el subtotal a pagar es: dias vividos * 250.000 pesos
+si el estrato es 6
+el subtotal a pagar es: dias vividos * 350.000 pesos
 
-El resultado de sus impuestos es de (se ingresa el total de la persona dependiendo su estrato socioeconomico y los dias vividos en medellin), solicitar la ocupacion de la persona para validar si tiene algun beneficio de descuento
+solicitar la ocupacion de la persona para aplicar el descuento (validar opcion correcta)
 
-Si es empleado del gobierno, se reduce el 50% del valor de los impuestos
-Si es desempleado 10% sobre el valor de los impuestos
-si es empleado del sector privado, 5% del valor de los impuestos
-si esta en la rama academica, 7.5% sobre el valor de los impuestos
+si es empleado del gobierno
+porcentaje de descuento = 50%
+si es desempleado
+porcentaje de descuento = 10%
+si es empleado del sector privado
+porcentaje de descuento = 5%
+si esta en la rama academica
+porcentaje de descuento = 7.5%
 
-valor total sin descuento : dias vividos * el valor del estrato socioeconomico que tenga
-porcentaje de descuento: segun su ocupacion se muestra el porcentaje
-valor luego del descuento: traemos el valor total sin descuento, lo multiplicamos por el porcentaje de descuento, el valor optenido se lo restamos al valor sin descuento, nos daria el valor con el descuento (este es el valor base en pesos, sin importar en que moneda se pague)
+valor total sin descuento = el subtotal calculado segun el estrato y los dias
+valor del descuento en pesos = valor total sin descuento * porcentaje de descuento
+valor luego del descuento = valor total sin descuento - valor del descuento en pesos
 
-ahora, para saber que tanto se gana pagando en dolares, TRM (25 de febrero de 2026)=3.703,28
+ahora se evalua la opcion de pago en dolares:
 
-calcular cuanto valdria el descuento adicional de "cuidado a la moneda colombiana": son 50 dolares por cada categoria de estrato que tenga la persona (1, 2, 3, 4, 5 o 6), y ese valor se convierte a pesos multiplicandolo por la TRM, esto nos da el ahorro_extra_en_pesos
-partimos desde la categoria 1 como estrato 1 y 2 ya que la categoria 0 no paga impuestos entonces no lo contamos como categoria
-Categoria 1 (estrato 1 y 2)=50
-categoria 2 (estrato 3 y 4)=100
-categoria 3 (estrato 5 )=150
-categoria 4 (estrato 6 )=200
-calcular cuanto cuesta la comision del banco en cada escenario: el 0.1% se cobra sobre el valor de la conversion, asi que si la persona paga en pesos no hay comision (no hay conversion), pero si paga en dolares si toca convertir, entonces se calcula la comision sobre el valor con descuento
+definir la TRM del 25 de febrero de 2026 = 3.703,28 COP
 
-comparar el ahorro_extra_en_pesos contra la comision que tocaria pagar por la conversion
+descuento adicional por pagar en dolares = 50 USD
+ahorro extra en pesos por pagar en dolares = 50 * TRM
 
-si el ahorro_extra_en_pesos es mayor que la comision, entonces conviene pagar en dolares, y el ahorro neto es: ahorro_extra_en_pesos - comision
-si no, conviene pagar en pesos colombianos, porque la comision se come el beneficio del descuento extra
+impuesto en dolares sin comision = valor luego del descuento / TRM
+comision del banco en dolares = impuesto en dolares sin comision * 0.001 (0.1%)
+comision del banco en pesos = comision del banco en dolares * TRM
 
-Mostrar: el resultado de los impuestos para (nombre de la persona) es:
-valor total sin descuento: dias vividos * el valor del estrato socioeconomico que tenga
-porcentaje de descuento: segun su ocupacion se muestra el porcentaje
-valor luego del descuento: traemos el valor total sin descuento, lo multiplicamos por el porcentaje de descuento, el valor obtenido se lo restamos al valor sin descuento, nos daria el valor con el descuento
-descuento adicional por pagar en dolares: ahorro_extra_en_pesos
-comision del banco por la conversion: comision
-moneda mas conveniente para pagar: la que resulte con mayor ahorro neto
+comparar el beneficio de pagar en dolares contra la comision:
+
+si el ahorro extra en pesos es mayor que la comision del banco en pesos entonces:
+la moneda mas conveniente para pagar es: dolares (USD)
+ahorro neto = ahorro extra en pesos - comision del banco en pesos
+si no:
+la moneda mas conveniente para pagar es: pesos colombianos (COP)
+ahorro neto = 0
+
+Mostrar:
+"El resultado de los impuestos para (nombre de la persona) es:"
+
+* Valor total sin descuento: (valor total sin descuento)
+
+
+* Porcentaje de descuento: (porcentaje de descuento)
+
+
+* Valor luego del descuento: (valor luego del descuento)
+
+
+* Descuento adicional por pagar en dolares: (ahorro extra en pesos)
+* Comisión del banco por la conversión: (comisión del banco en pesos)
+
+
+* Moneda más conveniente para realizar el pago: (moneda mas conveniente)
+
+
 
 fin
